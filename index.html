@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DO UR JOB WELL!!!</title>
+<style>
+  :root {
+    --vanilla: #FFF7E6;
+    --blush: #F7C8D3;
+    --rosewood: #B46A72;
+    --sage: #A8B58A;
+    --misty: #A9B7C6;
+    --midnight: #2D3A47;
+    --glass-white: rgba(255, 255, 255, 0.76);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: "Georgia", "Noto Serif TC", "Songti TC", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--vanilla);
+    background-image: 
+      radial-gradient(circle at 82% 8%, rgba(255, 255, 255, 0.95) 0%, rgba(247, 200, 211, 0.25) 35%, transparent 65%),
+      radial-gradient(circle at 15% 85%, rgba(169, 183, 198, 0.22) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, rgba(169, 183, 198, 0.08) 0px, rgba(169, 183, 198, 0.08) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(90deg, rgba(169, 183, 198, 0.08) 0px, rgba(169, 183, 198, 0.08) 1px, transparent 1px, transparent 4px);
+    color: var(--midnight);
+    padding: 28px 20px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .ascii-bg-decor {
+    position: fixed;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--misty);
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    white-space: pre;
+  }
+  .ascii-top-left { top: 18px; left: 20px; }
+  .ascii-bottom-right { bottom: 18px; right: 20px; text-align: right; }
+
+  .header-banner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(247, 200, 211, 0.28));
+    border: 1.5px solid rgba(169, 183, 198, 0.6);
+    outline: 1px dashed rgba(180, 106, 114, 0.35);
+    outline-offset: -6px;
+    border-radius: 20px;
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(45, 58, 71, 0.05);
+    backdrop-filter: blur(8px);
+  }
+
+  .header-text h1 {
+    color: var(--midnight);
+    font-size: 22px;
+    margin: 0 0 6px 0;
+    letter-spacing: 0.5px;
+  }
+
+  .header-subtitle {
+    font-size: 13.5px;
+    color: var(--rosewood);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .cat-companion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 247, 230, 0.85);
+    border: 1px dashed var(--misty);
+    border-radius: 14px;
+    padding: 8px 14px;
+    min-width: 155px;
+  }
+
+  .cat-ascii-art {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    line-height: 1.15;
+    font-weight: bold;
+    color: var(--midnight);
+    white-space: pre;
+    margin: 0;
+    letter-spacing: 1px;
+  }
+  .cat-ascii-art .pink-mark { color: var(--rosewood); }
+  .cat-ascii-art .mist-mark { color: var(--misty); }
+  .cat-ascii-art .sage-mark { color: var(--sage); }
+
+  .cat-status {
+    font-size: 11.5px;
+    color: var(--rosewood);
+    margin-top: 4px;
+    font-family: system-ui, sans-serif;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--glass-white);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 
+      0 6px 20px rgba(45, 58, 71, 0.05),
+      inset 0 0 0 1px rgba(169, 183, 198, 0.35);
+  }
+
+  .card h3 {
+    margin-top: 0;
+    color: var(--midnight);
+    font-size: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(169, 183, 198, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card h3::after {
+    content: "✦ · ✿ · ✦";
+    font-size: 12px;
+    color: var(--rosewood);
+    opacity: 0.75;
+    letter-spacing: 2px;
+  }
+
+  label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--midnight);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(169, 183, 198, 0.75);
+    border-radius: 10px;
+    font-size: 14.5px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--midnight);
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: all 0.2s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--rosewood);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(247, 200, 211, 0.45);
+  }
+
+  .flex {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  button {
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: var(--midnight);
+    color: var(--vanilla);
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(45, 58, 71, 0.15);
+  }
+
+  button:hover {
+    background: var(--rosewood);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  button.secondary {
+    background: var(--misty);
+    color: var(--midnight);
+  }
+
+  button.danger {
+    background: rgba(247, 200, 211, 0.65);
+    color: var(--rosewood);
+    border: 1px solid rgba(180, 106, 114, 0.4);
+    padding: 5px 11px;
+    font-size: 12.5px;
+    box-shadow: none;
+    margin-left: 8px;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 2px 4px 2px 0;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .tag-mu { background: var(--sage); color: #fff; }
+  .tag-huo { background: var(--rosewood); color: #fff; }
+  .tag-tu { background: #e8d8b5; color: var(--midnight); border: 1px solid #d4c094; }
+  .tag-jin { background: var(--misty); color: var(--midnight); }
+  .tag-shui { background: var(--blush); color: var(--midnight); }
+  .tag-sba { background: var(--midnight); color: var(--vanilla); }
+  .tag-dse { background: #6b8299; color: #fff; }
+
+  #taskList > div {
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px dashed rgba(169, 183, 198, 0.6);
+    border-radius: 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14.5px;
+  }
+
+  /* 每日排程卡片樣式 */
+  .day-card {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(169, 183, 198, 0.55);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .day-card.today {
+    border: 1.5px solid var(--rosewood);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 200, 211, 0.22));
+  }
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: var(--midnight);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed rgba(169, 183, 198, 0.5);
+    font-size: 15px;
+  }
+  .day-badge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--rosewood);
+    color: #fff;
+  }
+  .day-task-item {
+    padding: 7px 10px;
+    margin: 5px 0;
+    border-left: 3px solid var(--sage);
+    background: rgba(255, 247, 230, 0.65);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .day-task-item.va-item {
+    border-left-color: var(--rosewood);
+  }
+  .day-empty {
+    font-size: 13.5px;
+    color: #7a8a99;
+    font-style: italic;
+  }
+
+  .tip {
+    font-size: 13.5px;
+    color: #556575;
+    margin-top: 10px;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .timer-box {
+    background: linear-gradient(135deg, rgba(169, 183, 198, 0.25), rgba(247, 200, 211, 0.25));
+    border: 1.5px dashed var(--misty);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  #timerText {
+    font-size: 38px;
+    font-weight: bold;
+    color: var(--midnight);
+    font-family: "Courier New", monospace;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 600px) {
+    .header-banner { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ascii-bg-decor ascii-top-left">+ 1 + ? X 1 1 *
+  + ? 1 1 1 1 +
+    * * ? ? X 1</div>
+<div class="ascii-bg-decor ascii-bottom-right">1 X ? + * 1 1
+  + + ? X X 1 ? +
+* 1 1 1 ? + ? X 1</div>
+
+<div class="header-banner">
+  <div class="header-text">
+    <h1>🎨 VA × DSE 雙軌規劃助手｜每日智能排程</h1>
+    <p class="header-subtitle">“Soft sunlight through lace curtains — gentle pacing for art & study.”</p>
+  </div>
+  
+  <div class="cat-companion" title="你的專注陪伴小貓">
+<pre class="cat-ascii-art"><span class="mist-mark">  +  </span>/\___/\<span class="mist-mark">  ?</span>
+<span class="sage-mark"> ✿ </span>( <span class="pink-mark">^</span> . <span class="pink-mark">^</span> )<span class="sage-mark"> ✿</span>
+<span class="mist-mark">1 </span>/  &gt;<span class="pink-mark">♥</span>&lt;  \<span class="mist-mark"> X</span>
+  (_(")(")_)</pre>
+    <div class="cat-status" id="catMood">🐾 新增任務即自動排每日行程</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📌 新增任務</h3>
+  <label>任務名稱</label>
+  <input id="taskName" placeholder="例如：VA作品4概念構思 / BM錯題整理">
+  
+  <label>任務大類</label>
+  <select id="taskTypeMain">
+    <option value="VA">VA SBA（視覺藝術）</option>
+    <option value="DSE">DSE溫習</option>
+  </select>
+  
+  <label>工序 / 屬性（五行參考）</label>
+  <select id="wuXing">
+    <option value="mu">木｜構思、草圖、發想新方向（適合精力好、靈感多）</option>
+    <option value="huo">火｜上色、營造畫面氣氛、高強度練習</option>
+    <option value="tu">土｜每日固定溫習、打卡、穩定小任務</option>
+    <option value="jin">金｜修線稿、校對、寫反思、整理作品集、整理錯題（收尾打磨）</option>
+    <option value="shui">水｜腦暴、多方案嘗試、放鬆諗靈感（不宜排太長）</option>
+  </select>
+  
+  <label>截止日期（系統會按日數自動拆分每日進度）</label>
+  <input id="deadline" type="date">
+  
+  <label>工作量（決定自動拆分成幾多日）</label>
+  <select id="workLoad">
+    <option value="light">輕（1 日內可完成）</option>
+    <option value="mid">中等（自動拆成 2 日分批做）</option>
+    <option value="heavy">重（自動拆成 3～4 日分批做）</option>
+  </select>
+  
+  <label>備註（例如：補習日先做、需要安靜環境）</label>
+  <textarea id="note" rows="2"></textarea>
+  
+  <div class="flex">
+    <button onclick="addTask()">＋ 新增任務並自動排程</button>
+    <button class="secondary" onclick="clearAll()">清空全部任務</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📅 今日狀態設定（切換即自動調整今日任務）</h3>
+  <label>今日狀態</label>
+  <select id="energyState" onchange="generatePlan()">
+    <option value="normal">正常（按原定進度推進）</option>
+    <option value="tired">比較攰（補習後｜自動將今日木火高強度任務延後，改做土金輕量任務）</option>
+    <option value="exhausted">非常疲勞（今日減負｜只留最輕量打卡與整理）</option>
+  </select>
+  
+  <label>今日可使用時段</label>
+  <select id="dayMode" onchange="generatePlan()">
+    <option value="school">上學日：只有夜晚有時間</option>
+    <option value="tut">補習日：補習後精力差，自動避開木火高強度創作</option>
+    <option value="rest">休息日：精力最好，優先安排重點木火工序</option>
+  </select>
+  <div class="tip">💡 每次新增任務或更改上方狀態，下方「每日時間表」都會即時自動重新編排！</div>
+</div>
+
+<div class="card">
+  <h3>🗓️ 每日具體行程安排（自動按日拆解）</h3>
+  <div id="planOutput"></div>
+</div>
+
+<div class="card">
+  <h3>📋 所有已加入任務總覽</h3>
+  <div id="taskList"></div>
+</div>
+
+<div class="card">
+  <h3>⏱️ 番茄鐘｜50分鐘專注 + 10分鐘休息</h3>
+  <div class="timer-box">
+    <div id="timerText">50:00</div>
+    <div class="flex" style="justify-content:center">
+      <button onclick="startTimer()">開始</button>
+      <button class="secondary" onclick="pauseTimer()">暫停</button>
+      <button class="secondary" onclick="resetTimer()">重設</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("vaDsePlanTasks")) || [];
+let timerInterval = null;
+let timerSec = 50 * 60;
+
+// 預設把截止日期設為 3 天後，方便直接測試
+window.addEventListener("DOMContentLoaded", () => {
+  const d = new Date();
+  d.setDate(d.getDate() + 3);
+  document.getElementById("deadline").value = d.toISOString().split("T")[0];
+  renderTask();
+  generatePlan();
+  renderTimer();
+});
+
+function saveTasks(){ localStorage.setItem("vaDsePlanTasks", JSON.stringify(tasks)); }
+
+function renderTask(){
+  const box = document.getElementById("taskList");
+  box.innerHTML = "";
+  if(tasks.length === 0){
+    box.innerHTML = `<div style="color:#7a8a99;text-align:center;">暫時未有任務，喺上方新增第一個任務吧 ✿</div>`;
+    return;
+  }
+  tasks.forEach((t,i)=>{
+    const tagClass = t.wuXing=="mu"?"tag-mu":t.wuXing=="huo"?"tag-huo":t.wuXing=="tu"?"tag-tu":t.wuXing=="jin"?"tag-jin":"tag-shui";
+    const mainTag = t.taskTypeMain=="VA"?"tag-sba":"tag-dse";
+    const wuLabel = {mu:"木", huo:"火", tu:"土", jin:"金", shui:"水"}[t.wuXing] || t.wuXing;
+    const loadLabel = {light:"輕量", mid:"中等", heavy:"較重"}[t.workLoad] || t.workLoad;
+    
+    box.innerHTML += `<div>
+      <span class="tag ${mainTag}">${t.taskTypeMain}</span>
+      <span class="tag ${tagClass}">${wuLabel}</span>
+      <b>${t.name}</b> ｜ 截止：${t.deadline || "未設定"} ｜ ${loadLabel}
+      <button class="danger" onclick="delTask(${i})">刪除</button>
+      <div style="font-size:13px;color:#556575;margin-top:4px;">備註：${t.note||"無"}</div>
+    </div>`;
+  });
+}
+
+function addTask(){
+  const name = document.getElementById("taskName").value.trim();
+  if(!name) return alert("請填寫任務名稱");
+  tasks.push({
+    name,
+    taskTypeMain: document.getElementById("taskTypeMain").value,
+    wuXing: document.getElementById("wuXing").value,
+    deadline: document.getElementById("deadline").value,
+    workLoad: document.getElementById("workLoad").value,
+    note: document.getElementById("note").value
+  });
+  saveTasks();
+  renderTask();
+  generatePlan(); // 新增後立刻自動生成每日排程
+  document.getElementById("taskName").value = "";
+  document.getElementById("note").value = "";
+  document.getElementById("catMood").innerText = "🐾 已幫你自動排入每日行程！";
+}
+
+function delTask(i){ 
+  tasks.splice(i,1); 
+  saveTasks(); 
+  renderTask(); 
+  generatePlan();
+}
+
+function clearAll(){ 
+  if(confirm("確定清空全部任務？")){ 
+    tasks=[]; 
+    saveTasks(); 
+    renderTask(); 
+    generatePlan();
+  } 
+}
+
+// 取得 YYYY-MM-DD 格式日期字串與星期幾
+function formatDateObj(baseDate, addDays){
+  const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate() + addDays);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
+  return {
+    key: `${yyyy}-${mm}-${dd}`,
+    display: `${mm}月${dd}日（週${weekDays[d.getDay()]}）`
+  };
+}
+
+function generatePlan(){
+  const output = document.getElementById("planOutput");
+  if(tasks.length === 0){
+    output.innerHTML = `<div class="tip" style="text-align:center;padding:16px;">仲未有任務呀～喺最上面輸入任務同截止日期，就會自動幫你分好每日要做啲咩！</div>`;
+    return;
+  }
+
+  const energy = document.getElementById("energyState").value;
+  const dayMode = document.getElementById("dayMode").value;
+  const isTiredToday = (energy === "tired" || energy === "exhausted" || dayMode === "tut");
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // 找出最遠的截止日期，決定要顯示未來幾多日（最少顯示未來 5 日，最多顯示 14 日）
+  let maxDays = 5;
+  tasks.forEach(t => {
+    if(t.deadline){
+      const dl = new Date(t.deadline + "T00:00:00");
+      const diff = Math.ceil((dl - today) / (1000 * 60 * 60 * 24));
+      if(diff + 1 > maxDays) maxDays = Math.min(diff + 1, 14);
+    }
+  });
+
+  // 建立每日行程桶子
+  let dayBuckets = [];
+  for(let i = 0; i < maxDays; i++){
+    const info = formatDateObj(today, i);
+    dayBuckets.push({
+      dayIndex: i,
+      key: info.key,
+      display: i === 0 ? `今日 · ${info.display}` : (i === 1 ? `明日 · ${info.display}` : info.display),
+      items: []
+    });
+  }
+
+  const wuLabel = {mu:"木｜構思草圖", huo:"火｜上色高強度", tu:"土｜穩定打卡", jin:"金｜收尾整理", shui:"水｜腦暴發想"};
+  const wuTagClass = {mu:"tag-mu", huo:"tag-huo", tu:"tag-tu", jin:"tag-jin", shui:"tag-shui"};
+
+  // 將每個任務按截止日期與工作量拆分配對到每一日
+  tasks.forEach(t => {
+    let daysUntilDeadline = 2; // 若沒填截止日期，預設排在未來 3 日內
+    if(t.deadline){
+      const dl = new Date(t.deadline + "T00:00:00");
+      daysUntilDeadline = Math.max(0, Math.ceil((dl - today) / (1000 * 60 * 60 * 24)));
+    }
+
+    // 決定任務要拆成幾多日完成
+    let splitDays = t.workLoad === "heavy" ? 3 : (t.workLoad === "mid" ? 2 : 1);
+    if(t.wuXing === "tu") splitDays = Math.min(Math.max(daysUntilDeadline + 1, 1), 4); // 土屬性適合每日持續小做
+    splitDays = Math.min(splitDays, daysUntilDeadline + 1, maxDays);
+
+    // 若今日狀態偏攰／補習日，且任務是高耗能的「木」或「火」，盡量往後推一日開始（除非今日就截止）
+    let startDay = 0;
+    if(isTiredToday && (t.wuXing === "mu" || t.wuXing === "huo") && daysUntilDeadline >= 1){
+      startDay = 1;
+      // 今日自動加入一條減負提醒
+      dayBuckets[0].items.push({
+        type: t.taskTypeMain,
+        wuXing: t.wuXing,
+        title: `${t.name}（今日減負順延）`,
+        stepDesc: `今日狀態偏攰／補習日，已自動將此高耗能任務順延至明日進行 🌿`
+      });
+    }
+
+    // 計算分配到哪幾天
+    for(let s = 0; s < splitDays; s++){
+      let targetDay = startDay + Math.floor((s * Math.max(daysUntilDeadline + 1 - startDay, 1)) / splitDays);
+      if(targetDay >= maxDays) targetDay = maxDays - 1;
+
+      let stepDesc = "";
+      if(splitDays === 1){
+        stepDesc = `完整完成（建議 1 個番茄鐘 50 分鐘內搞掂）`;
+      } else {
+        const partNum = s + 1;
+        if(t.wuXing === "mu") stepDesc = `進度 ${partNum}/${splitDays}：${partNum===1 ? "搜集靈感與定方向" : (partNum===splitDays ? "完成完整草圖架構" : "繪製細節草稿")}`;
+        else if(t.wuXing === "huo") stepDesc = `進度 ${partNum}/${splitDays}：${partNum===1 ? "鋪大色調與畫面氣氛" : (partNum===splitDays ? "刻畫高光細節與整體調整" : "深入上色與層次塑造")}`;
+        else if(t.wuXing === "jin") stepDesc = `進度 ${partNum}/${splitDays}：分段打磨收尾（拆開做唔堆尾！）`;
+        else if(t.wuXing === "tu") stepDesc = `每日穩定打卡（約 25～40 分鐘小份量推進）`;
+        else stepDesc = `進度 ${partNum}/${splitDays}：短時段發想與整理筆記`;
+      }
+
+      if(t.note) stepDesc += ` ｜ 備註：${t.note}`;
+
+      dayBuckets[targetDay].items.push({
+        type: t.taskTypeMain,
+        wuXing: t.wuXing,
+        title: t.name,
+        stepDesc: stepDesc
+      });
+    }
+  });
+
+  // 渲染每日時間表卡片
+  let html = "";
+  if(isTiredToday){
+    html += `<div style="background:rgba(247,200,211,0.38);color:var(--rosewood);padding:10px 14px;border-radius:12px;margin-bottom:14px;font-size:13.5px;">
+      <b>🌿 智能減負模式已啟動：</b>偵測到你今日偏攰或要補習，系統已自動把「木／火」高強度創作順延到明日，今日只保留「土／金」輕鬆任務！
+    </div>`;
+  }
+
+  dayBuckets.forEach(day => {
+    const isToday = day.dayIndex === 0;
+    html += `<div class="day-card ${isToday ? "today" : ""}">
+      <div class="day-header">
+        <span>${day.display}</span>
+        ${isToday ? `<span class="day-badge">今日重點</span>` : `<span style="font-size:12px;color:#7a8a99;">共 ${day.items.length} 項安排</span>`}
+      </div>`;
+
+    if(day.items.length === 0){
+      html += `<div class="day-empty">今日暫無排定任務，可以安心休息或自由溫習 ☕</div>`;
+    } else {
+      day.items.forEach(item => {
+        const mainTag = item.type === "VA" ? "tag-sba" : "tag-dse";
+        const itemClass = item.type === "VA" ? "day-task-item va-item" : "day-task-item";
+        html += `<div class="${itemClass}">
+          <div>
+            <span class="tag ${mainTag}">${item.type}</span>
+            <span class="tag ${wuTagClass[item.wuXing]}">${wuLabel[item.wuXing]}</span>
+            <b>${item.title}</b>
+          </div>
+          <div style="font-size:13px;color:#4a5a6a;margin-top:3px;">👉 ${item.stepDesc}</div>
+        </div>`;
+      });
+    }
+    html += `</div>`;
+  });
+
+  output.innerHTML = html;
+}
+
+// 番茄鐘
+function renderTimer(){
+  const m = String(Math.floor(timerSec/60)).padStart(2,"0");
+  const s = String(timerSec%60).padStart(2,"0");
+  document.getElementById("timerText").innerText = `${m}:${s}`;
+}
+
+function startTimer(){
+  if(timerInterval) return;
+  document.getElementById("catMood").innerText = "🐾 專注計時中... 小貓安靜陪你";
+  timerInterval = setInterval(()=>{
+    timerSec--;
+    renderTimer();
+    if(timerSec <= 0){
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("catMood").innerText = "🐾 夠鐘休息10分鐘啦！";
+      alert("番茄時間完！休息10分鐘");
+      timerSec = 10 * 60;
+      renderTimer();
+    }
+  }, 1000);
+}
+
+function pauseTimer(){
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById("catMood").innerText = "🐾 暫停休息一陣～";
+}
+
+function resetTimer(){
+  pauseTimer();
+  timerSec = 50 * 60;
+  renderTimer();
+  document.getElementById("catMood").innerText = "🐾 小貓陪你慢慢規劃中";
+}
+</script>
+</body>
+</html>
